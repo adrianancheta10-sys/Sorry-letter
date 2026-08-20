@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I'm Sorry ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+        }
+
+        body {
+            background: #111;
+            overflow: hidden;
+        }
+
+        .presentation {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(60px);
+            transition: all 0.7s ease;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .content {
+            max-width: 900px;
+        }
+
+        h1 {
+            font-size: 70px;
+            margin-bottom: 25px;
+        }
+
+        h2 {
+            font-size: 48px;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 25px;
+            line-height: 1.7;
+        }
+
+        .heart {
+            font-size: 100px;
+            animation: heartbeat 1.2s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+
+        .slide1 {
+    background: #0B6623;
+    color: white;
+}
+
+.slide2 {
+    background: #0B6623;
+    color: white;
+}
+
+.slide3 {
+    background: #0B6623;
+    color: white;
+}
+
+.slide4 {
+    background: #0B6623;
+    color: white;
+}
+
+.slide5 {
+    background: #0B6623;
+    color: white;
+}
+
+        .buttons {
+            position: fixed;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        button {
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            background: white;
+            color: #be123c;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            background: #ffe4e6;
+        }
+
+        .counter {
+            position: fixed;
+            top: 25px;
+            right: 30px;
+            color: white;
+            font-size: 16px;
+            z-index: 100;
+        }
+
+        .signature {
+            margin-top: 30px;
+            font-size: 22px;
+            font-style: italic;
+        }
+
+        @media (max-width: 700px) {
+            h1 {
+                font-size: 45px;
+            }
+
+            h2 {
+                font-size: 35px;
+            }
+
+            p {
+                font-size: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="presentation">
+
+    <!-- SLIDE 1 -->
+    <section class="slide slide1 active">
+        <div class="content">
+            <div class="heart">❤️</div>
+            <h1>Dear Rhian</h1>
+            <p>
+              
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 2 -->
+    <section class="slide slide2">
+        <div class="content">
+            <h2>I Know I Made a Mistake</h2>
+            <p>
+                I realize that what I did Yesterday.
+                I should have thought about my actions
+                and how they would affect you.
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 3 -->
+    <section class="slide slide3">
+        <div class="content">
+            <h2>I Never Meant to Hurt You</h2>
+            <p>
+                I honestly regret what happened,
+                Kaya sana mapatawad mo ako Love ko.
+                Hindi ko naman intensyon na saktan ka sa ginawa ko.
+                Pero sa kagustuhan kong gumala man lang paminsan-minsan,
+                Hindi ko na alam na nasaktan na pala kita. 
+
+            </p>
+        </div>
+    </section>
+
+    <!-- SLIDE 4 -->
+    <section class="slide slide4">
+        <div class="content">
+            <h2>Please Forgive Me</h2>
+            <p>
+                Hindi ko  ineexpect na maging okay tayo agad.
+                Pero sana bigyan mo pa ako ng isa pang chance
+                para ma-prove yung sarili ko.
+            </p>
+
+            <div class="signature">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- SLIDE 5 -->
+    <section class="slide slide5">
+        <div class="content">
+            <div class="heart">❤️</div>
+            <h1>I'm Really Sorry Love ko.</h1>
+            <p>
+                I hope someday you can forgive me.
+                Thank you for taking the time to read this.
+            </p>
+       <div class="signature">
+        - From your one and only Bebe❤️
+    </section>
+
+</div>
+
+<div class="counter">
+    <span id="current">1</span> / 5
+</div>
+
+<div class="buttons">
+    <button onclick="previousSlide()">← Previous</button>
+    <button onclick="nextSlide()">Next →</button>
+</div>
+
+<script>
+
+    let currentSlide = 0;
+    const slides = document.querySelectorAll(".slide");
+    const counter = document.getElementById("current");
+
+    function showSlide(index) {
+
+        slides.forEach(slide => {
+            slide.classList.remove("active");
+        });
+
+        slides[index].classList.add("active");
+
+        counter.textContent = index + 1;
+    }
+
+    function nextSlide() {
+
+        if (currentSlide < slides.length - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
+        }
+
+    }
+
+    function previousSlide() {
+
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
+        }
+
+    }
+
+    // Keyboard controls
+    document.addEventListener("keydown", function(event) {
+
+        if (event.key === "ArrowRight") {
+            nextSlide();
+        }
+
+        if (event.key === "ArrowLeft") {
+            previousSlide();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
